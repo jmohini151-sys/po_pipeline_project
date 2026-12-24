@@ -1,0 +1,6 @@
+celery[redis]
+pydantic>=2
+pdfplumber
+psycopg[binary]
+python-dotenv
+google-genai
