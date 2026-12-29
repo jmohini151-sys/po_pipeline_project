@@ -29,7 +29,7 @@ def save_po(doc_id, po):
                                "vendor_name = %s AND po_number = %s",
                                (po["vendor_name"], po["po_number"])).fetchone()
             if old[0] == doc_id:
-                return                      # same file again: already saved
+                return False                     # same file again: already saved
             raise ValueError(f"PO {po['po_number']} already exists with a different file")
         for item in po["items"]:
             conn.execute(
@@ -37,6 +37,7 @@ def save_po(doc_id, po):
                    VALUES (%(po_id)s, %(item_code)s, %(description)s,
                            %(quantity)s, %(unit_price)s)""",
                 {**item, "po_id": row[0]})
+        return True
 
 def save_error(stage, document, error):
     with connect() as conn:

@@ -12,6 +12,7 @@ app.conf.task_routes = {                    # one queue per worker
     "w1": {"queue": "email"},    "w2": {"queue": "check"},
     "w3": {"queue": "store"},    "w4": {"queue": "extract"},
     "w5": {"queue": "validate"}, "w6": {"queue": "database"},
-    "w7": {"queue": "errors"},
+    "w7": {"queue": "errors"}, "w8": {"queue": "notify"},
+    "w9": {"queue": "notify"},
 }
 app.conf.beat_schedule = {"check-mail": {"task": "w1", "schedule": 10.0}}
